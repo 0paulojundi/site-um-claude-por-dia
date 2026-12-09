@@ -1,0 +1,71 @@
+/* ===== Tema Um Claude por Dia: a lâmpada acende, uma dica por dia, calendário de mesa ===== */
+.tema-dia { --ouro: #E8B84A; --indigo: #1F2A5C; --brilho: rgba(255, 209, 102, .14); --sombra-btn: rgba(255, 209, 102, .3); --sombra-btn-forte: rgba(255, 209, 102, .55); --anel-btn: rgba(255, 209, 102, .12); }
+
+/* Topo: luz que pulsa a partir da lâmpada e faíscas piscando */
+.tema-dia .hero { background: radial-gradient(60% 55% at 72% 30%, rgba(255, 209, 102, .2), transparent 65%), radial-gradient(120% 70% at 50% 0%, #2a3170 0%, var(--bg) 70%); }
+.tema-dia .hero::before { content: ''; position: absolute; z-index: 0; width: 520px; height: 520px; right: -120px; top: -60px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 209, 102, .18), transparent 65%); animation: luz 4s ease-in-out infinite; pointer-events: none; }
+@keyframes luz { 0%, 100% { scale: .9; opacity: .7; } 50% { scale: 1.08; opacity: 1; } }
+.tema-dia .faisca { left: var(--x); top: var(--y); width: 14px; height: 14px; background: var(--yellow); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: 0; animation: faisca 4s ease-in-out infinite; animation-delay: calc(var(--t) * 1s); }
+@keyframes faisca { 0%, 100% { opacity: 0; scale: .3; rotate: 0deg; } 50% { opacity: .75; scale: 1; rotate: 90deg; } }
+.tema-dia .eyebrow { position: relative; padding-left: 30px; }
+.tema-dia .eyebrow::before { content: ''; position: absolute; left: 11px; top: 50%; width: 10px; height: 10px; translate: 0 -50%; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 0 rgba(255, 209, 102, .6); animation: ponto 2s ease-out infinite; }
+@keyframes ponto { to { box-shadow: 0 0 0 10px rgba(255, 209, 102, 0); } }
+
+/* Mascote: lâmpada entra apagada, raios acendem de dentro para fora (cima, diagonais, laterais), olhos piscam 1 vez a cada 4 s */
+.tema-dia .mascote { width: 112px; right: -12px; top: -54px; }
+.tema-dia .mascote .halo { position: absolute; inset: 8% 14% 24%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 209, 102, .5), transparent 70%); animation: luz 4s ease-in-out 1.6s infinite; }
+.tema-dia .mascote .bulbo { animation: acende-bulbo .6s cubic-bezier(.2, .8, .2, 1) .5s both; }
+.tema-dia .mascote .raios line { transform-box: fill-box; transform-origin: center; animation: raio .45s cubic-bezier(.2, .8, .2, 1) both, raio-pulsa 4s ease-in-out 2s infinite; }
+.tema-dia .mascote .r1 { animation-delay: 1s, 2s; }
+.tema-dia .mascote .r2 { animation-delay: 1.08s, 2.08s; }
+.tema-dia .mascote .r3 { animation-delay: 1.16s, 2.16s; }
+.tema-dia .mascote .olhos { transform-box: fill-box; transform-origin: center; animation: dia-pisca 4s 1.8s infinite; }
+@keyframes acende-bulbo { from { opacity: .25; filter: grayscale(1) brightness(.6); } to { opacity: 1; filter: none; } }
+@keyframes raio { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes raio-pulsa { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes dia-pisca { 0%, 93.75%, 100% { transform: scaleY(1); } 96.9% { transform: scaleY(.12); } }
+
+/* Calendário de mesa com a data de hoje */
+.tema-dia .calendario { position: absolute; z-index: 4; left: -8px; bottom: 40px; width: 74px; background: #fff; color: var(--bg); border-radius: 10px; text-align: center; padding: 12px 6px 6px; box-shadow: 0 14px 30px rgba(0, 0, 0, .45); rotate: -8deg; transform-origin: top center; animation: calendario 5s ease-in-out 1.5s infinite; }
+.tema-dia .calendario::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: #ff5d73; border-radius: 10px 10px 0 0; }
+.tema-dia .calendario i { position: absolute; top: -5px; width: 6px; height: 12px; border-radius: 3px; background: #c9cde6; }
+.tema-dia .calendario i:first-child { left: 18px; } .tema-dia .calendario i:nth-child(2) { right: 18px; }
+.tema-dia .calendario small { display: block; font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #6b7096; margin-top: 2px; }
+.tema-dia .calendario b { display: block; font: 700 1.9rem/1 Titulo, sans-serif; }
+.tema-dia .calendario span { display: block; font-size: .56rem; font-weight: 700; text-transform: uppercase; color: #6b7096; }
+@keyframes calendario { 0%, 100% { rotate: -8deg; } 50% { rotate: -3deg; } }
+
+/* Faixa: luz amarela */
+.tema-dia .faixa { background: var(--yellow); color: var(--bg); }
+.tema-dia .faixa em { font-style: normal; color: var(--indigo); display: inline-block; animation: faisca-giro 3s linear infinite; }
+@keyframes faisca-giro { to { rotate: 360deg; } }
+
+/* Títulos: etiqueta com lâmpada e traço de luz */
+.tema-dia .kicker { background: rgba(255, 209, 102, .14); color: var(--yellow); padding: 5px 12px 5px 28px; border-radius: 99px; position: relative; }
+.tema-dia .kicker::before { content: ''; position: absolute; left: 10px; top: 50%; width: 9px; height: 9px; translate: 0 -50%; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 10px var(--yellow); }
+.tema-dia section h2::after { width: 90px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, transparent, var(--yellow), transparent); }
+
+/* Produtos: folhas de calendário com argolas */
+.tema-dia .card { padding-top: 38px; }
+.tema-dia .card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 16px; border-radius: var(--r) var(--r) 0 0; background: radial-gradient(circle at 25% 50%, var(--bg) 4px, transparent 5px), radial-gradient(circle at 75% 50%, var(--bg) 4px, transparent 5px), rgba(255, 209, 102, .16); }
+.tema-dia .card.destaque::before { background: radial-gradient(circle at 25% 50%, var(--bg) 4px, transparent 5px), radial-gradient(circle at 75% 50%, var(--bg) 4px, transparent 5px), var(--yellow); }
+.tema-dia .selo { top: -14px; z-index: 3; }
+.tema-dia .card .num::before { content: 'Dica · '; }
+.tema-dia .card.destaque { box-shadow: 0 0 0 0 rgba(255, 209, 102, .4); animation: destaque 3s ease-in-out infinite; }
+@keyframes destaque { 50% { box-shadow: 0 0 40px 0 rgba(255, 209, 102, .18); } }
+
+/* Passos: páginas DIA 1, 2, 3 */
+.tema-dia .passo { padding-top: 26px; position: relative; }
+.tema-dia .passo .n { border-radius: 8px; }
+.tema-dia .passo.in .n { animation: vira-pagina .6s cubic-bezier(.2, .8, .2, 1) calc(var(--d) * .14s + .2s) both; transform-origin: top; }
+@keyframes vira-pagina { from { transform: rotateX(-100deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.tema-dia .duas > div { border-top: 4px solid var(--green); }
+.tema-dia .duas > div + div { border-top-color: var(--red); }
+.tema-dia details[open] { border-color: var(--yellow); }
+.tema-dia .assina-ico .raios { animation: raio-pulsa 2s ease-in-out infinite; }
+
+@media (min-width: 760px) {
+  .tema-dia .mascote { width: 150px; right: -50px; top: -70px; }
+  .tema-dia .calendario { left: -40px; width: 84px; }
+}
